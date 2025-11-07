@@ -1,0 +1,309 @@
+First
+touch first.c  
+#include <stdio.h>
+
+int main() {
+    int num1, num2, sum;
+    printf("Enter two natural numbers: ");
+    scanf("%d %d", &num1, &num2);
+    sum = num1 + num2;
+    printf("Sum = %d\n", sum);
+    return 0;
+}
+gcc –o first first.c
+./first 
+
+Second
+touch second.py
+n = int(input("Enter a natural number: "))
+sum = n * (n + 1) // 2
+print("Sum of natural numbers up to", n, "is", sum)
+python3 second.py
+
+
+
+third
+create 3 file 
+#include <stdio.h>
+
+int main() {
+    int a, b;
+    printf("Enter two numbers for addition: ");
+    scanf("%d %d", &a, &b);
+    printf("Sum = %d\n", a + b);
+    return 0;
+}
+
+#include <stdio.h>
+
+int main() {
+    int a, b;
+    printf("Enter two numbers for subtraction: ");
+    scanf("%d %d", &a, &b);
+    printf("Difference = %d\n", a - b);
+    return 0;
+}
+
+#include <stdio.h>
+
+int main() {
+    int a, b;
+    printf("Enter two numbers for multiplication: ");
+    scanf("%d %d", &a, &b);
+    printf("Product = %d\n", a * b);
+    return 0;
+}
+
+#include <stdio.h>
+#include <stdlib.h> // for system()
+
+4 th file to execute all the remaing files
+
+int main() {
+    printf("Executing addition program...\n");
+    system("./add");
+
+    printf("\nExecuting subtraction program...\n");
+    system("./sub");
+
+    printf("\nExecuting multiplication program...\n");
+    system("./mul");
+
+    printf("\nAll programs executed successfully!\n");
+    return 0;
+}
+
+Now comp[ile all 3 gcc –o  add add.c and same remaing three and execute only the third.c 
+
+Fourth exp
+
+#include <stdio.h>
+
+int main() {
+    char op;
+    double a, b, result;
+    printf("Enter an operator (+, -, *, /): ");
+    scanf(" %c", &op);
+    printf("Enter two numbers: ");
+    scanf("%lf %lf", &a, &b);
+    switch(op) {
+        case '+': result = a + b; break;
+        case '-': result = a - b; break;
+        case '*': result = a * b; break;
+        case '/': result = b != 0 ? a / b : 0; break;
+        default: printf("Invalid operator\n"); return 1;
+    }
+    printf("Result = %.2lf\n", result);
+    return 0;
+}
+
+
+Fifth
+First write the command that – cat /etc/shells 
+Now create shell script file – touch fifth.sh
+Now change the permiosssions chmod +x fifth.sh
+Now execute the file ./fifth.sh
+
+#!/bin/bash
+
+echo "Enter first number: "
+read a
+echo "Enter second number: "
+read b
+
+sum=$((a + b))
+diff=$((a - b))
+prod=$((a * b))
+
+if [ $b -ne 0 ]; then
+    div=$((a / b))
+else
+    div="undefined (division by zero)"
+fi
+
+echo "Addition: $sum"
+echo "Subtraction: $diff"
+echo "Multiplication: $prod"
+echo "Division: $div"
+
+sixth
+loops – same process of file making and permission change.
+#!/bin/bash
+
+echo "Using for loop to print numbers from 1 to 5:"
+for i in {1..5}
+do
+    echo $i
+done
+
+echo -e "\nUsing while loop to print numbers from 5 to 1:"
+count=5
+while [ $count -ge 1 ]
+do
+    echo $count
+    ((count--))
+done
+
+echo -e "\nUsing until loop to print numbers from 1 to 5:"
+num=1
+until [ $num -gt 5 ]
+do
+    echo $num
+    ((num++))
+done
+
+
+seven
+condition statement 
+#!/bin/bash
+
+echo "Enter a number:"
+read num
+
+if [ $num -gt 0 ]; then
+    echo "The number is positive"
+elif [ $num -lt 0 ]; then
+    echo "The number is negative"
+else
+    echo "The number is zero"
+fi
+
+echo "Choose an operation: 1) Add 2) Subtract 3) Multiply 4) Divide"
+read choice
+echo "Enter first number:"
+read a
+echo "Enter second number:"
+read b
+
+case $choice in
+    1) echo "Result: $((a + b))" ;;
+    2) echo "Result: $((a - b))" ;;
+    3) echo "Result: $((a * b))" ;;
+    4) 
+       if [ $b -ne 0 ]; then
+           echo "Result: $((a / b))"
+       else
+           echo "Division by zero not allowed"
+       fi
+       ;;
+    *) echo "Invalid choice" ;;
+Esac
+
+
+Eighth 
+Sudo add user atharv
+Sudo addgroup new
+To add it in atharv -- sudo usermod –aG  new atharv
+To cheak group added or not – getent group
+To delete user --- sudo deluser atharv
+
+
+Nineth
+Python multifile
+Make 3 file with py
+Write the conditional code
+
+num = int(input("Enter a number: "))
+if num > 0:
+    print("The number is positive")
+elif num < 0:
+    print("The number is negative")
+else:
+    print("The number is zero") 
+
+Now write the loop code
+
+n = int(input("Enter a number to print 1 to n: "))
+for i in range(1, n + 1):
+    print(i, end=" ")
+print()  # for newline
+now in main file import all the 2 files
+import os
+
+print("Executing conditional.py")
+os.system("python3 conditional.py")
+
+print("\nExecuting loop.py")
+os.system("python3 loop.py")
+
+now execute only main file
+
+
+tenth
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+
+print("Addition:", a + b)
+print("Subtraction:", a - b)
+print("Multiplication:", a * b)
+
+if b != 0:
+    print("Division:", a / b)
+else:
+    print("Division by zero is not allowed")
+
+SHELL SCRIPT using the python
+create the python file and write the shell script code in python file 
+#!/bin/bash
+
+echo "Printing numbers from 1 to 5 using a for loop:"
+for i in {1..5}
+do
+    echo $i
+done
+
+now execute the file as per shell script format like ./tenth.py
+it gives msg acess denied the wrute command chmod +x tenth.py
+now execute ./tenth.py
+
+
+11th
+
+Create 3 c files and make 3  different codes
+Now create a Makefile using -- Touch Makefile   and write the code
+CC = gcc
+
+TARGETS = add sub mul
+
+all : $(TARGETS)
+
+add : add.c
+	$(cc) -o add add.c
+
+sub : sub.c
+	$(CC) -o sub sub.c
+
+mul : mul.c
+	$(CC) -o mul mul.c
+
+run : all
+	./add
+	./sub
+	./mul
+
+clean:
+	srm -f $(TARGETS)
+
+
+#include <stdio.h>
+int main() {
+    int a, b;
+    scanf("%d %d", &a, &b);
+    printf("%d\n", a + b);
+    return 0;
+}
+#include <stdio.h>
+int main() {
+    int a, b;
+    scanf("%d %d", &a, &b);
+    printf("%d\n", a - b);
+    return 0;
+}
+
+#include <stdio.h>
+int main() {
+    int a, b;
+    scanf("%d %d", &a, &b);
+    printf("%d\n", a * b);
+    return 0;
+}

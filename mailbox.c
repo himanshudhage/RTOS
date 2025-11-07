@@ -21,16 +21,14 @@ uint8 err;
 
 int main (void)
 {
-    // Initialize hardware and OS
-    LED_init(); // Kept because tasks use LED_on/off
-    // UART0_Init(); // REMOVED
-    
-    // Console output REMOVED:
+   
+    LED_init(); 
+
     
     TargetInit();
     OSInit ();
     
-    // Create mail box with no initial message (void*)0
+   
     MyMailBox = OSMboxCreate((void*)0);
     
     // Create Task0 (Priority 6 - higher)
